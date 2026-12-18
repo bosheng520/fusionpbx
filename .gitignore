@@ -1,5 +1,9 @@
 .project
 .vscode
+.env
+.idea
+*.iml
+.trae
 /phpinfo.php
 /AGENTS.md
 /CLAUDE.md

@@ -62,6 +62,17 @@ This install script is designed to be an fast, simple, and in a modular way to i
 
 Some installations require special considerations. Visit https://github.com/fusionpbx/fusionpbx-install.sh readme section for more details.
 
+Docker
+----------------------------
+A container based deployment is included in this repository. It runs the FusionPBX web interface on PHP 8.3 + Apache, a PostgreSQL 16 database and FreeSWITCH 1.10 (compiled from source, controlled over the event socket) with persistent volumes and an automatic first run initialisation (database schema, initial domain, default settings, menus, groups, permissions, the first superadmin account and the FreeSWITCH configuration).
+
+```
+cp .env.example .env
+docker compose up -d --build
+```
+
+The interface is then available on http://localhost:8080 and the switch accepts SIP on port 5060. See [docker/README.md](docker/README.md) for the build, start, configuration, backup and troubleshooting instructions and [docker/USAGE.md](docker/USAGE.md) for the Chinese walk through (domains, extensions, dialplans, outbound routes, phone registration, calls and call detail records).
+
 ### ISSUES
 If you find a bug sign up for an account on [www.fusionpbx.com](https://www.fusionpbx.com) to report the issue.
 
